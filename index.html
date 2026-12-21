@@ -60,6 +60,13 @@ figure{margin:32px auto 0;width:min(100%,400px)}
 .row{align-items:start;flex-direction:column;gap:12px}
 #contact a{overflow-wrap:anywhere}
 }
+.group{margin:46px 0 20px}
+.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
+.catalog a{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);padding:22px;text-decoration:none}
+.catalog a:hover,.catalog a:focus-visible{border-color:var(--orange);background:#fff4e9}
+.catalog strong{font-size:21px;letter-spacing:-.035em}
+.catalog span{margin-top:auto;padding-top:12px;font:13px/1.4 monospace;overflow-wrap:anywhere}
+footer{flex-wrap:wrap}
 </style>
 </head>
 <body id="top">
@@ -91,6 +98,32 @@ figure{margin:32px auto 0;width:min(100%,400px)}
 </div>
 <div class="project"><h3>SkillBridge</h3><p>Indian Agniveer veterans and recruiters each get their own dashboard. I connected both sides of the job search to an Express API backed by SQLite.</p><a href="https://github.com/Anshtanwar8882/skillbridge">Code ↗</a></div>
 <div class="project"><h3>AI Chess Engine</h3><p>How much of the board can a computer ignore? My teammates and I built a chess game that measures how alpha-beta pruning changes minimax performance.</p><a href="https://github.com/Anshtanwar8882/ai-chess-engine">Code ↗</a></div>
+<h3 class="group">Small apps</h3><div class="catalog">
+<a href="https://github.com/Anshtanwar8882/Neon-Calculator"><strong>Neon Calculator ↗</strong><p>A calculator with a glowing neon interface for everyday arithmetic.</p><span>Neon-Calculator</span></a>
+
+<a href="https://github.com/Anshtanwar8882/PalindromeCheckerApp"><strong>Palindrome Checker ↗</strong><p>Seven Java examples explore how to check whether a string reads the same in both directions.</p><span>PalindromeCheckerApp</span></a>
+</div><h3 class="group">Phishing research</h3><div class="catalog">
+<a href="https://github.com/Anshtanwar8882/phishing-detection"><strong>Campaign stage detection ↗</strong><p>Uses the Viterbi algorithm to trace the most likely sequence of stages in a phishing campaign.</p><span>phishing-detection</span></a>
+
+<a href="https://github.com/Anshtanwar8882/phishing-detection1"><strong>Nazario email explorer ↗</strong><p>A Streamlit app for exploring phishing activity in the Nazario email dataset.</p><span>phishing-detection1</span></a>
+
+<a href="https://github.com/Anshtanwar8882/review-sentiment-ensemble"><strong>Sequential models ↗</strong><p>Studies how hidden Markov models can infer campaign stages from events over time.</p><span>review-sentiment-ensemble</span></a>
+</div><h3 class="group">Open-source forks</h3><div class="catalog">
+<a href="https://github.com/Anshtanwar8882/packready"><strong>PackReady ↗</strong><p>Checks for missing assets and cloud-only files before you take a project offline.</p><span>Fork of Foxy9795/packready</span></a>
+
+<a href="https://github.com/Anshtanwar8882/topo"><strong>Topo ↗</strong><p>Maps a software system from its applications down to individual functions and their callers.</p><span>Fork of finwitz/topo</span></a>
+
+<a href="https://github.com/Anshtanwar8882/athena"><strong>Athena ↗</strong><p>Flags breaking API changes and identifies which callers and tests they affect.</p><span>Fork of aaryanrwt/athena</span></a>
+
+<a href="https://github.com/Anshtanwar8882/grokmap"><strong>Grok-map ↗</strong><p>Uses Git history and short quizzes to help teams understand AI-written code.</p><span>Fork of Aadithya-kl/grokmap</span></a>
+
+<a href="https://github.com/Anshtanwar8882/cc-quota-doctor-"><strong>CC Quota Doctor ↗</strong><p>Shows where Claude Code usage went by analysing local session transcripts.</p><span>Fork of raunakpathak20/cc-quota-doctor-</span></a>
+
+<a href="https://github.com/Anshtanwar8882/shopify-product-doctor"><strong>Shopify Product Doctor ↗</strong><p>Checks product CSV files for pricing errors, duplicate SKUs and missing fields before import.</p><span>Fork of aamirtechs/shopify-product-doctor</span></a>
+
+<a href="https://github.com/Anshtanwar8882/procuresettle"><strong>ProcureSettle ↗</strong><p>Settles procurement payments on Stellar based on the quantity of goods accepted.</p><span>Fork of starboytiimz/procuresettle</span></a>
+
+<a href="https://github.com/Anshtanwar8882/shipment"><strong>AegisTower ↗</strong><p>A real-time supply chain dashboard and agent built with React and FastAPI.</p><span>Fork of Naveen-nexus/shipment</span></a></div>
 </section>
 <section id="about"><h2>About me<i>.</i></h2><div>
 <p>I study computer science and engineering at SRM Institute of Science and Technology in Kattankulatham, Chennai. I’m working toward a B.Tech in 2028 and have a CGPA of 8.78/10.</p>
@@ -102,7 +135,7 @@ figure{margin:32px auto 0;width:min(100%,400px)}
 <section id="contact"><h2>What are you building<i>?</i></h2>
 <div class="links"><a class="btn" href="mailto:anshtanwar510@gmail.com">anshtanwar510@gmail.com ↗</a><a href="https://www.linkedin.com/in/anshtanwar8882/">LinkedIn ↗</a><a href="tel:+917845049873">+91 78450 49873</a></div></section>
 </main>
-<footer>© 2026 Ansh Tanwar<a href="#top">Back to top ↑</a></footer>
+<footer>© 2026 Ansh Tanwar <a href="https://github.com/Anshtanwar8882/Anshtanwar8882">Profile README ↗</a> <a href="https://github.com/Anshtanwar8882/Anshtanwar8882.github.io">Portfolio source ↗</a> <a href="#top">Back to top ↑</a></footer>
 <script>
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 const shapes=[[2,3,'Torus knot'],[3,4,'Torus knot (3,4)'],[2,5,'Cinquefoil knot']];
