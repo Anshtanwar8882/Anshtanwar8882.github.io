@@ -108,6 +108,14 @@ figure{margin-top:18px}
 #contact{padding:28px 16px}
 #contact .btn{padding:12px;font-size:14px}
 }
+.controls{display:flex;gap:6px}
+@media(max-width:480px){.controls button{padding:9px 10px}figcaption .tag{font-size:10px;letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){#pause{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes rise{from{opacity:0;translate:0 25px}to{opacity:1;translate:0 0}}
+ .enter{animation:rise .66s cubic-bezier(.2,.75,.25,1) var(--delay,0ms) backwards}
+ .enter:focus-within{animation:none}
+}
 </style>
 </head>
 <body id="top">
@@ -121,7 +129,7 @@ figure{margin-top:18px}
 <div class="links"><a class="btn" href="#projects">Explore my work ↓</a><a href="https://github.com/Anshtanwar8882">GitHub ↗</a></div>
 </div>
 <figure><canvas width="1100" height="1100" aria-label="A ribbed violet sculpture shaped like a knot"></canvas>
-<figcaption><span class="tag">01 / Trefoil</span><button type="button">Remix ↻</button></figcaption></figure>
+<figcaption><span class="tag">01 / Trefoil</span><div class="controls"><button id="pause" type="button">Pause</button><button id="remix" type="button">Remix ↻</button></div></figcaption></figure>
 </div>
 <section id="projects">
 <div class="row"><h2>Featured work<i>.</i></h2><a href="https://github.com/Anshtanwar8882?tab=repositories">All repositories ↗</a></div>
@@ -177,12 +185,14 @@ figure{margin-top:18px}
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 const shapes=[[2,3,'Trefoil'],[3,4,'Torus knot (3,4)'],[2,5,'Cinquefoil knot']];
 let index=0;
-function draw(angle=0){
+function draw(angle=0,pitch=.4,yaw=0){
+ const cp=Math.cos(pitch),sp=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw);
  const [p,q]=shapes[index],rings=[];
  ctx.clearRect(0,0,1100,1100);
  function point(t){
    const r=2+Math.cos(q*t),x=r*Math.cos(p*t+angle+.35),y=r*Math.sin(p*t+angle+.35),z=Math.sin(q*t);
-   return [x,.92*y-.392*z,.392*y+.92*z];
+   const depth=sp*y+cp*z;
+   return [cy*x+sy*depth,cp*y-sp*z,cy*depth-sy*x];
  }
  for(let i=0;i<360;i++){
    const t=i*Math.PI/180,[x,y,z]=point(t),[a,b,c]=point(t+.001);
@@ -190,7 +200,7 @@ function draw(angle=0){
  }
  const colors=[['#211446','#7754f4','#ddd6ff','#947aff','#4221a1','#ae98ff'],['#102e31','#37b998','#dbfff1','#50dfb4','#0d6265','#80ffd7'],['#511c37','#f05675','#ffe6d9','#ff937c','#a42751','#ff92ab']][index];
  for(const r of rings.sort((a,b)=>a.z-b.z)){
-   const x=550+143*r.x,y=550+143*r.y;
+   const x=550+138*r.x,y=550+138*r.y;
    const dx=-Math.sin(r.rotation)*110,dy=Math.cos(r.rotation)*110;
    const gradient=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);
    const shine=.32+.17*Math.cos(r.rotation*2);
@@ -206,16 +216,74 @@ function draw(angle=0){
    ctx.stroke();
  }
 }
-draw();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- canvas.onpointermove=e=>canvas.style.transform='rotate('+((e.offsetX/canvas.clientWidth-.5)*24)+'deg)';
- canvas.onpointerleave=()=>canvas.style.transform='';
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const pause=document.querySelector('#pause');
+let visible=true,paused=false,frame=0,last=0,angle=0,tx=0,ty=0,x=0,y=0;
+function render(){
+ draw(angle,.4+y+.14*Math.sin(angle*2),x+.18*Math.sin(angle));
 }
-document.querySelector('button').onclick=()=>{
+function tick(now){
+ frame=requestAnimationFrame(tick);
+ if(now-last<30)return;
+ const dt=Math.min((now-last)/1000,.06);
+ last=now;
+ const ease=1-Math.exp(-7*dt);
+ x+=(tx-x)*ease;
+ y+=(ty-y)*ease;
+ angle+=dt*.24;
+ render();
+}
+function sync(){
+ cancelAnimationFrame(frame);
+ if(motion.matches){angle=x=y=tx=ty=0;render()}
+ else if(visible&&!paused&&!document.hidden){
+   last=performance.now();
+   frame=requestAnimationFrame(tick);
+ }
+}
+render();
+pause.onclick=()=>{
+ paused=!paused;
+ pause.textContent=paused?'Play':'Pause';
+ sync();
+};
+document.querySelector('#remix').onclick=()=>{
  index=(index+1)%shapes.length;
  document.querySelector('.tag').textContent='0'+(index+1)+' / '+shapes[index][2];
- draw();
+ render();
 };
+window.addEventListener('pointermove',e=>{
+ if(!visible||motion.matches||paused||e.pointerType==='touch')return;
+ const box=canvas.getBoundingClientRect();
+ const clamp=v=>Math.max(-1,Math.min(1,v));
+ tx=.55*clamp((e.clientX-box.left)/box.width*2-1);
+ ty=-.45*clamp((e.clientY-box.top)/box.height*2-1);
+});
+document.documentElement.onpointerleave=()=>{tx=ty=0};
+motion.addEventListener('change',sync);
+document.addEventListener('visibilitychange',sync);
+sync();
+if('IntersectionObserver' in window){
+ new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;
+   if(!visible)tx=ty=0;
+   sync();
+ }).observe(canvas);
+ const reveal=new IntersectionObserver(entries=>{
+   for(const {target,isIntersecting} of entries){
+     if(!isIntersecting)continue;
+     reveal.unobserve(target);
+     if(!motion.matches)target.classList.add('enter');
+   }
+ });
+ document.querySelectorAll('.hero>div>*,figure,.row,article,.project,.group,.catalog a,#about>*,#contact').forEach(el=>{
+   if(el.matches('.hero>div>*,article,.catalog a')){
+     const position=Array.from(el.parentElement.children).indexOf(el);
+     el.style.setProperty('--delay',(position%4)*65+'ms');
+   }
+   reveal.observe(el);
+ });
+}
 </script>
 </body>
 </html>
