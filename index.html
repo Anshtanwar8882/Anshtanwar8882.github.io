@@ -7,11 +7,11 @@
 <meta name="description" content="Explore Ansh Tanwar’s software projects, from an AI cost calculator to a chess engine. Try live demos and browse the code.">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#191a17;--paper:#f8f7f1;--orange:#ff501a;--line:#cecdc4}
+:root{--ink:#f6f5fa;--paper:#101014;--orange:#c1ff58;--line:#34343e}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Arial,sans-serif}
 main,nav,footer{width:min(88%,1190px);margin:auto}
 a{color:inherit;text-underline-offset:5px}
-a:hover{color:#b53209}
+a:hover{color:var(--orange)}
 nav,.row,.links,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}
 nav{height:82px;border-bottom:1px solid var(--line)}
 nav a,.btn{text-decoration:none;font-weight:600;font-size:15px}
@@ -23,7 +23,7 @@ small{display:flex;align-items:center;gap:10px}
 small:before{content:'';width:9px;height:9px;border-radius:50%;background:#208555}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(78px,10.7vw,148px);line-height:.84;letter-spacing:-.085em;margin:30px 0 28px -.055em}
-p{color:#50514c;max-width:48ch}
+p{color:#bcbcc9;max-width:48ch}
 .hero p{font-size:clamp(18px,1.55vw,22px);max-width:42ch}
 .links{justify-content:flex-start;flex-wrap:wrap;font-size:15px;font-weight:bold;margin-top:26px}
 .btn{display:inline-block;border-radius:40px;background:var(--ink);color:white;padding:14px 23px}
@@ -38,7 +38,7 @@ h2{font-size:clamp(38px,5vw,68px);letter-spacing:-.065em;line-height:1.05}
 .row a{font-size:15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
 article{padding-bottom:32px}
-.art{height:clamp(180px,20vw,275px);display:grid;place-items:center;background:#ffd5bc;overflow:hidden;margin-bottom:22px;color:#ef4711}
+.art{height:clamp(180px,20vw,275px);display:grid;place-items:center;background:#ccff79;overflow:hidden;margin-bottom:22px;color:#ef4711}
 .art svg{width:100%;height:100%;min-height:0}
 article:nth-child(2) .art{background:#d4defe;color:#314fd5}
 h3{font-size:32px;letter-spacing:-.05em;line-height:1.2;margin-bottom:10px}
@@ -63,10 +63,51 @@ figure{margin:32px auto 0;width:min(100%,400px)}
 .group{margin:46px 0 20px}
 .catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
 .catalog a{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);padding:22px;text-decoration:none}
-.catalog a:hover,.catalog a:focus-visible{border-color:var(--orange);background:#fff4e9}
+.catalog a:hover,.catalog a:focus-visible{border-color:var(--orange);background:#202124}
 .catalog strong{font-size:21px;letter-spacing:-.035em}
 .catalog span{margin-top:auto;padding-top:12px;font:13px/1.4 monospace;overflow-wrap:anywhere}
 footer{flex-wrap:wrap}
+
+:root{color-scheme:dark}
+body{background:radial-gradient(ellipse 45% 530px at 75% 340px,#26203e,transparent)}
+::selection{background:var(--orange);color:black}
+nav a:last-child,button{border:1px solid #636370;border-radius:40px;padding:9px 17px;text-decoration:none}
+nav a:last-child:hover,button:hover{border-color:var(--orange);color:var(--orange)}
+.logo{font-weight:900;font-size:34px}
+.hero{padding:clamp(40px,4vw,64px) 0}
+small{color:var(--orange)}
+small:before{background:currentColor;box-shadow:0 0 12px #bcff6299}
+h1{font-size:min(11.8vw,159px);letter-spacing:-.083em;line-height:.86}
+b{color:white;display:block;font-weight:500}
+.hero p{font-size:clamp(17px,1.4vw,20px);max-width:39ch}
+.btn{background:var(--orange);color:#141618}
+.btn:hover{background:white}
+figure{background:radial-gradient(#ffffff24 .8px,transparent 1px) center/22px 22px}
+figcaption{background:transparent;color:#d3c6ff}
+canvas{filter:drop-shadow(0 18px 18px #0006)}
+.art,.catalog a{border-radius:20px}
+.art{background:#ccff79;color:#18351f}
+article:nth-child(2) .art{background:#baa5ff;color:#382679}
+article .links a:first-child,.project a,.catalog span{color:var(--orange)}
+.catalog a{background:#19191f}
+.catalog span{font-size:12px}
+#contact{background:linear-gradient(115deg,#292338,#16161d);border-radius:24px;padding:5%;margin-bottom:56px}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+a,.art svg,canvas{transition:transform .35s,background-color .25s,border-color .25s}
+article:hover svg{transform:scale(1.06)}
+.catalog a:hover,.btn:hover{transform:translateY(-4px)}
+}
+@media(max-width:740px){
+h1{font-size:min(24vw,135px)}
+nav a:last-child{padding:7px 10px}
+nav{gap:12px}
+.hero{padding:38px 0}
+figure{margin-top:18px}
+.hero p{font-size:17px}
+#contact{padding:28px 16px}
+#contact .btn{padding:12px;font-size:14px}
+}
 </style>
 </head>
 <body id="top">
@@ -76,17 +117,17 @@ footer{flex-wrap:wrap}
 <div>
 <small>Open to internships</small>
 <h1>Ansh<br>Tanwar<i>.</i></h1>
-<p>Full-stack developer in Chennai. I build tools that help people compare AI costs and follow up with sales leads.</p>
+<p><b>Full-stack developer based in Chennai.</b> I build AI tools for estimating costs and turning sales conversations into bookings.</p>
 <div class="links"><a class="btn" href="#projects">Explore my work ↓</a><a href="https://github.com/Anshtanwar8882">GitHub ↗</a></div>
 </div>
-<figure><canvas width="1100" height="1100" aria-label="An orange knot drawn with rings of code"></canvas>
-<figcaption><span class="tag">Fig. 01 / Torus knot</span><button type="button">Change shape ↻</button></figcaption></figure>
+<figure><canvas width="1100" height="1100" aria-label="A ribbed violet sculpture shaped like a knot"></canvas>
+<figcaption><span class="tag">01 / Trefoil</span><button type="button">Remix ↻</button></figcaption></figure>
 </div>
 <section id="projects">
-<div class="row"><h2>Selected work<i>.</i></h2><a href="https://github.com/Anshtanwar8882?tab=repositories">All repositories ↗</a></div>
+<div class="row"><h2>Featured work<i>.</i></h2><a href="https://github.com/Anshtanwar8882?tab=repositories">All repositories ↗</a></div>
 <div class="grid">
 <article>
-<div class="art"><svg viewBox="0 0 500 240" aria-hidden="true"><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(-48 0) rotate(-34 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(-40 1.6) rotate(-29 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(-32 3.2) rotate(-24 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(-24 4.800000000000001) rotate(-19 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(-16 6.4) rotate(-14 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(-8 8) rotate(-9 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(0 9.600000000000001) rotate(-4 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(8 11.200000000000001) rotate(1 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(16 12.8) rotate(6 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(24 14.4) rotate(11 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(32 16) rotate(16 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(40 17.6) rotate(21 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ffd5bc" stroke="currentColor" stroke-width="3" transform="translate(48 19.200000000000003) rotate(26 250 110)"/><text x="300" y="155" transform="rotate(26 300 155)" fill="currentColor" font-family="Arial" font-weight="bold" font-size="72" text-anchor="middle">$</text></svg></div>
+<div class="art"><svg viewBox="0 0 500 240" aria-hidden="true"><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(-48 0) rotate(-34 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(-40 1.6) rotate(-29 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(-32 3.2) rotate(-24 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(-24 4.800000000000001) rotate(-19 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(-16 6.4) rotate(-14 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(-8 8) rotate(-9 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(0 9.600000000000001) rotate(-4 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(8 11.200000000000001) rotate(1 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(16 12.8) rotate(6 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(24 14.4) rotate(11 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(32 16) rotate(16 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(40 17.6) rotate(21 250 110)"/><rect x="151" y="49" width="198" height="123" rx="15" fill="#ccff79" stroke="currentColor" stroke-width="3" transform="translate(48 19.200000000000003) rotate(26 250 110)"/><text x="300" y="155" transform="rotate(26 300 155)" fill="currentColor" font-family="Arial" font-weight="bold" font-size="72" text-anchor="middle">$</text></svg></div>
 <h3>Tokenfold</h3><p>What if only the hardest requests went to your most expensive model? Compare six AI providers and see how routing, batching and caching change the estimated bill.</p>
 <div class="links"><a href="https://anshtanwar8882.github.io/tokenfold/">Try the calculator ↗</a><a href="https://github.com/Anshtanwar8882/tokenfold">Code ↗</a></div>
 </article>
@@ -134,7 +175,7 @@ footer{flex-wrap:wrap}
 <footer>© 2026 Ansh Tanwar <a href="https://github.com/Anshtanwar8882/Anshtanwar8882">Profile README ↗</a> <a href="https://github.com/Anshtanwar8882/Anshtanwar8882.github.io">Portfolio source ↗</a> <a href="#top">Back to top ↑</a></footer>
 <script>
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
-const shapes=[[2,3,'Torus knot'],[3,4,'Torus knot (3,4)'],[2,5,'Cinquefoil knot']];
+const shapes=[[2,3,'Trefoil'],[3,4,'Torus knot (3,4)'],[2,5,'Cinquefoil knot']];
 let index=0;
 function draw(angle=0){
  const [p,q]=shapes[index],rings=[];
@@ -143,24 +184,36 @@ function draw(angle=0){
    const r=2+Math.cos(q*t),x=r*Math.cos(p*t+angle+.35),y=r*Math.sin(p*t+angle+.35),z=Math.sin(q*t);
    return [x,.92*y-.392*z,.392*y+.92*z];
  }
- for(let i=0;i<210;i++){
-   const t=i*Math.PI/105,[x,y,z]=point(t),[a,b,c]=point(t+.001);
+ for(let i=0;i<360;i++){
+   const t=i*Math.PI/180,[x,y,z]=point(t),[a,b,c]=point(t+.001);
    rings.push({x,y,z,rotation:Math.atan2(b-y,a-x),scale:Math.abs(c-z)/Math.hypot(a-x,b-y,c-z)});
  }
- ctx.lineWidth=3;
+ const colors=[['#211446','#7754f4','#ddd6ff','#947aff','#4221a1','#ae98ff'],['#102e31','#37b998','#dbfff1','#50dfb4','#0d6265','#80ffd7'],['#511c37','#f05675','#ffe6d9','#ff937c','#a42751','#ff92ab']][index];
  for(const r of rings.sort((a,b)=>a.z-b.z)){
+   const x=550+143*r.x,y=550+143*r.y;
+   const dx=-Math.sin(r.rotation)*110,dy=Math.cos(r.rotation)*110;
+   const gradient=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);
+   const shine=.32+.17*Math.cos(r.rotation*2);
+   [0,.15,shine+.05,.68,.91,1].forEach((v,i)=>gradient.addColorStop(v,colors[i]));
    ctx.beginPath();
-   ctx.ellipse(550+143*r.x,550+143*r.y,102*r.scale,102,r.rotation,0,Math.PI*2);
-   ctx.strokeStyle=r.z<-.65?'#bd3108':'#ff501a';
+   ctx.ellipse(x,y,Math.sqrt(400+11700*r.scale*r.scale),110,r.rotation,0,Math.PI*2);
+   ctx.fillStyle=gradient;
+   ctx.fill();
+   ctx.fillStyle='rgba(8,4,31,'+Math.max(0,.18-r.z*.21)+')';
+   ctx.fill();
+   ctx.lineWidth=2.4;
+   ctx.strokeStyle='#160b395e';
    ctx.stroke();
  }
 }
 draw();
-canvas.onpointermove=e=>draw((e.offsetX/canvas.clientWidth-.5)*.8);
-canvas.onpointerleave=()=>draw();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ canvas.onpointermove=e=>canvas.style.transform='rotate('+((e.offsetX/canvas.clientWidth-.5)*24)+'deg)';
+ canvas.onpointerleave=()=>canvas.style.transform='';
+}
 document.querySelector('button').onclick=()=>{
  index=(index+1)%shapes.length;
- document.querySelector('.tag').textContent='Fig. 0'+(index+1)+' / '+shapes[index][2];
+ document.querySelector('.tag').textContent='0'+(index+1)+' / '+shapes[index][2];
  draw();
 };
 </script>
